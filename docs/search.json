@@ -1,0 +1,268 @@
+[
+  {
+    "type": "module",
+    "name": "mypackage",
+    "qualname": "mypackage",
+    "docstring": "示例Python包 - 用于测试文档生成器",
+    "url": "mypackage.html"
+  },
+  {
+    "type": "module",
+    "name": "core",
+    "qualname": "core",
+    "docstring": "核心功能模块 - 包含基础类和计算器",
+    "url": "core.html"
+  },
+  {
+    "type": "class",
+    "name": "BaseClass",
+    "qualname": "core.BaseClass",
+    "docstring": "所有自定义类的基类",
+    "url": "core.html#BaseClass"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "qualname": "core.BaseClass.__init__",
+    "docstring": "初始化基类实例",
+    "url": "core.html#__init__"
+  },
+  {
+    "type": "method",
+    "name": "get_info",
+    "qualname": "core.BaseClass.get_info",
+    "docstring": "获取对象的描述信息",
+    "url": "core.html#get_info"
+  },
+  {
+    "type": "method",
+    "name": "update_metadata",
+    "qualname": "core.BaseClass.update_metadata",
+    "docstring": "更新元数据",
+    "url": "core.html#update_metadata"
+  },
+  {
+    "type": "class",
+    "name": "Calculator",
+    "qualname": "core.Calculator",
+    "docstring": "计算器类 - 提供基本的数学运算功能",
+    "url": "core.html#Calculator"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "qualname": "core.Calculator.__init__",
+    "docstring": "初始化计算器",
+    "url": "core.html#__init__"
+  },
+  {
+    "type": "method",
+    "name": "add",
+    "qualname": "core.Calculator.add",
+    "docstring": "两个数相加",
+    "url": "core.html#add"
+  },
+  {
+    "type": "method",
+    "name": "subtract",
+    "qualname": "core.Calculator.subtract",
+    "docstring": "两个数相减",
+    "url": "core.html#subtract"
+  },
+  {
+    "type": "method",
+    "name": "multiply",
+    "qualname": "core.Calculator.multiply",
+    "docstring": "两个数相乘",
+    "url": "core.html#multiply"
+  },
+  {
+    "type": "method",
+    "name": "divide",
+    "qualname": "core.Calculator.divide",
+    "docstring": "两个数相除",
+    "url": "core.html#divide"
+  },
+  {
+    "type": "method",
+    "name": "get_history",
+    "qualname": "core.Calculator.get_history",
+    "docstring": "获取计算历史记录",
+    "url": "core.html#get_history"
+  },
+  {
+    "type": "method",
+    "name": "last_result",
+    "qualname": "core.Calculator.last_result",
+    "docstring": "获取最后一次计算结果",
+    "url": "core.html#last_result"
+  },
+  {
+    "type": "method",
+    "name": "get_precision",
+    "qualname": "core.Calculator.get_precision",
+    "docstring": "获取计算精度",
+    "url": "core.html#get_precision"
+  },
+  {
+    "type": "method",
+    "name": "is_even",
+    "qualname": "core.Calculator.is_even",
+    "docstring": "判断一个数是否为偶数",
+    "url": "core.html#is_even"
+  },
+  {
+    "type": "module",
+    "name": "utils",
+    "qualname": "utils",
+    "docstring": "工具函数模块 - 提供各种实用工具函数",
+    "url": "utils.html"
+  },
+  {
+    "type": "function",
+    "name": "format_number",
+    "qualname": "utils.format_number",
+    "docstring": "格式化数字为字符串",
+    "url": "utils.html#format_number"
+  },
+  {
+    "type": "function",
+    "name": "validate_input",
+    "qualname": "utils.validate_input",
+    "docstring": "验证输入数值是否在有效范围内",
+    "url": "utils.html#validate_input"
+  },
+  {
+    "type": "function",
+    "name": "safe_divide",
+    "qualname": "utils.safe_divide",
+    "docstring": "安全的除法运算，除数为0时返回默认值",
+    "url": "utils.html#safe_divide"
+  },
+  {
+    "type": "function",
+    "name": "create_instance",
+    "qualname": "utils.create_instance",
+    "docstring": "根据类名创建实例",
+    "url": "utils.html#create_instance"
+  },
+  {
+    "type": "function",
+    "name": "batch_format",
+    "qualname": "utils.batch_format",
+    "docstring": "批量格式化数字列表",
+    "url": "utils.html#batch_format"
+  },
+  {
+    "type": "function",
+    "name": "async_calculate",
+    "qualname": "utils.async_calculate",
+    "docstring": "异步计算函数示例",
+    "url": "utils.html#async_calculate"
+  },
+  {
+    "type": "constant",
+    "name": "MAX_NUMBER",
+    "qualname": "utils.MAX_NUMBER",
+    "docstring": "",
+    "url": "utils.html"
+  },
+  {
+    "type": "constant",
+    "name": "MIN_NUMBER",
+    "qualname": "utils.MIN_NUMBER",
+    "docstring": "",
+    "url": "utils.html"
+  },
+  {
+    "type": "constant",
+    "name": "DEFAULT_PRECISION",
+    "qualname": "utils.DEFAULT_PRECISION",
+    "docstring": "",
+    "url": "utils.html"
+  },
+  {
+    "type": "module",
+    "name": "exceptions",
+    "qualname": "exceptions",
+    "docstring": "异常定义模块 - 定义项目中使用的自定义异常",
+    "url": "exceptions.html"
+  },
+  {
+    "type": "class",
+    "name": "ProjectBaseException",
+    "qualname": "exceptions.ProjectBaseException",
+    "docstring": "项目异常基类",
+    "url": "exceptions.html#ProjectBaseException"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "qualname": "exceptions.ProjectBaseException.__init__",
+    "docstring": "初始化异常",
+    "url": "exceptions.html#__init__"
+  },
+  {
+    "type": "method",
+    "name": "__str__",
+    "qualname": "exceptions.ProjectBaseException.__str__",
+    "docstring": "返回异常的字符串表示",
+    "url": "exceptions.html#__str__"
+  },
+  {
+    "type": "class",
+    "name": "ValidationError",
+    "qualname": "exceptions.ValidationError",
+    "docstring": "数据验证错误",
+    "url": "exceptions.html#ValidationError"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "qualname": "exceptions.ValidationError.__init__",
+    "docstring": "",
+    "url": "exceptions.html#__init__"
+  },
+  {
+    "type": "class",
+    "name": "CalculationError",
+    "qualname": "exceptions.CalculationError",
+    "docstring": "计算错误",
+    "url": "exceptions.html#CalculationError"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "qualname": "exceptions.CalculationError.__init__",
+    "docstring": "",
+    "url": "exceptions.html#__init__"
+  },
+  {
+    "type": "class",
+    "name": "ConfigurationError",
+    "qualname": "exceptions.ConfigurationError",
+    "docstring": "配置错误",
+    "url": "exceptions.html#ConfigurationError"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "qualname": "exceptions.ConfigurationError.__init__",
+    "docstring": "",
+    "url": "exceptions.html#__init__"
+  },
+  {
+    "type": "class",
+    "name": "NotFoundError",
+    "qualname": "exceptions.NotFoundError",
+    "docstring": "资源未找到错误",
+    "url": "exceptions.html#NotFoundError"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "qualname": "exceptions.NotFoundError.__init__",
+    "docstring": "",
+    "url": "exceptions.html#__init__"
+  }
+]

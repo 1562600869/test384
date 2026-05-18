@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>exceptions - mypackage 文档</title>
+    <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #fafafa;
+}
+
+.container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* 侧边栏 */
+.sidebar {
+    width: 280px;
+    background: #2c3e50;
+    color: #ecf0f1;
+    padding: 20px 0;
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    overflow-y: auto;
+    z-index: 100;
+}
+
+.sidebar-header {
+    padding: 0 20px 20px;
+    border-bottom: 1px solid #34495e;
+    margin-bottom: 20px;
+}
+
+.sidebar-header h1 {
+    font-size: 1.5em;
+    color: #3498db;
+    margin-bottom: 10px;
+}
+
+.sidebar-header p {
+    font-size: 0.9em;
+    color: #95a5a6;
+}
+
+.search-box {
+    padding: 0 20px;
+    margin-bottom: 20px;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 4px;
+    background: #34495e;
+    color: #ecf0f1;
+    font-size: 0.9em;
+    outline: none;
+}
+
+.search-box input::placeholder {
+    color: #7f8c8d;
+}
+
+.search-results {
+    padding: 0 20px;
+    margin-bottom: 20px;
+}
+
+.search-result-item {
+    padding: 8px 12px;
+    background: #34495e;
+    border-radius: 4px;
+    margin-bottom: 5px;
+    cursor: pointer;
+    font-size: 0.85em;
+}
+
+.search-result-item:hover {
+    background: #3d566e;
+}
+
+.search-result-type {
+    color: #3498db;
+    font-size: 0.75em;
+    text-transform: uppercase;
+    margin-right: 5px;
+}
+
+.nav-menu {
+    padding: 0 20px;
+}
+
+.nav-group {
+    margin-bottom: 15px;
+}
+
+.nav-group-title {
+    font-size: 0.75em;
+    text-transform: uppercase;
+    color: #7f8c8d;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+    padding: 0 10px;
+}
+
+.nav-item {
+    display: block;
+    padding: 6px 10px;
+    color: #bdc3c7;
+    text-decoration: none;
+    border-radius: 4px;
+    font-size: 0.9em;
+    transition: all 0.2s;
+}
+
+.nav-item:hover {
+    background: #34495e;
+    color: #ecf0f1;
+}
+
+.nav-item.active {
+    background: #3498db;
+    color: white;
+}
+
+.nav-subgroup {
+    margin-left: 15px;
+    margin-top: 5px;
+}
+
+/* 主内容区 */
+.content {
+    flex: 1;
+    margin-left: 280px;
+    padding: 40px 60px;
+    max-width: 1200px;
+}
+
+.breadcrumb {
+    font-size: 0.9em;
+    color: #7f8c8d;
+    margin-bottom: 20px;
+}
+
+.breadcrumb a {
+    color: #3498db;
+    text-decoration: none;
+}
+
+.breadcrumb a:hover {
+    text-decoration: underline;
+}
+
+.module-header {
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #ecf0f1;
+}
+
+.module-header h1 {
+    font-size: 2em;
+    color: #2c3e50;
+    margin-bottom: 10px;
+}
+
+.module-header .source-link {
+    font-size: 0.85em;
+    color: #7f8c8d;
+}
+
+.module-header .source-link a {
+    color: #3498db;
+    text-decoration: none;
+}
+
+/* 文档字符串 */
+.docstring {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.docstring-summary {
+    font-size: 1.1em;
+    font-weight: 500;
+    margin-bottom: 10px;
+    color: #2c3e50;
+}
+
+.docstring-description {
+    color: #555;
+    margin-bottom: 15px;
+    line-height: 1.7;
+}
+
+/* 章节标题 */
+.section-title {
+    font-size: 1.4em;
+    color: #2c3e50;
+    margin: 30px 0 15px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #ecf0f1;
+}
+
+.subsection-title {
+    font-size: 1.15em;
+    color: #34495e;
+    margin: 20px 0 10px;
+}
+
+/* 类和函数卡片 */
+.class-card, .function-card {
+    background: white;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    overflow: hidden;
+}
+
+.card-header {
+    background: #f8f9fa;
+    padding: 15px 20px;
+    border-bottom: 1px solid #ecf0f1;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card-header:hover {
+    background: #e9ecef;
+}
+
+.card-title {
+    font-family: 'Consolas', 'Monaco', monospace;
+    font-size: 1em;
+    color: #2c3e50;
+}
+
+.card-kind {
+    font-size: 0.75em;
+    padding: 3px 8px;
+    border-radius: 3px;
+    background: #3498db;
+    color: white;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.card-kind.class { background: #9b59b6; }
+.card-kind.function { background: #3498db; }
+.card-kind.method { background: #1abc9c; }
+.card-kind.exception { background: #e74c3c; }
+
+.card-body {
+    padding: 20px;
+}
+
+/* 继承链 */
+.inheritance-chain {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 15px;
+    font-size: 0.9em;
+}
+
+.inheritance-link {
+    color: #3498db;
+    text-decoration: none;
+    font-family: 'Consolas', 'Monaco', monospace;
+}
+
+.inheritance-link:hover {
+    text-decoration: underline;
+}
+
+.inheritance-arrow {
+    color: #95a5a6;
+}
+
+/* 参数列表 */
+.params-list {
+    list-style: none;
+    margin: 15px 0;
+}
+
+.param-item {
+    display: flex;
+    margin-bottom: 10px;
+    padding: 10px;
+    background: #f8f9fa;
+    border-radius: 4px;
+}
+
+.param-name {
+    font-weight: 600;
+    color: #2c3e50;
+    min-width: 150px;
+    font-family: 'Consolas', 'Monaco', monospace;
+}
+
+.param-type {
+    color: #3498db;
+    font-family: 'Consolas', 'Monaco', monospace;
+    margin-right: 10px;
+}
+
+.param-desc {
+    color: #555;
+    flex: 1;
+}
+
+.param-optional {
+    color: #f39c12;
+    font-size: 0.8em;
+    margin-left: 5px;
+}
+
+/* 类变量 */
+.class-vars {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 10px;
+    margin: 15px 0;
+}
+
+.class-var {
+    background: #f8f9fa;
+    padding: 12px;
+    border-radius: 4px;
+}
+
+.class-var-name {
+    font-weight: 600;
+    font-family: 'Consolas', 'Monaco', monospace;
+    color: #2c3e50;
+}
+
+.class-var-type {
+    color: #3498db;
+    font-size: 0.9em;
+    font-family: 'Consolas', 'Monaco', monospace;
+}
+
+.class-var-value {
+    color: #e67e22;
+    font-family: 'Consolas', 'Monaco', monospace;
+    font-size: 0.9em;
+}
+
+/* 常量 */
+.constants-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 15px;
+}
+
+.constant-item {
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.constant-name {
+    font-weight: 600;
+    font-family: 'Consolas', 'Monaco', monospace;
+    color: #8e44ad;
+    margin-bottom: 5px;
+}
+
+.constant-type {
+    color: #3498db;
+    font-size: 0.9em;
+    font-family: 'Consolas', 'Monaco', monospace;
+}
+
+.constant-value {
+    color: #e67e22;
+    font-family: 'Consolas', 'Monaco', monospace;
+    font-size: 0.9em;
+    margin-top: 5px;
+}
+
+/* 代码块 */
+.code-block {
+    background: #282c34;
+    border-radius: 6px;
+    margin: 15px 0;
+    overflow: auto;
+}
+
+.code {
+    font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+    font-size: 0.85em;
+    line-height: 1.5;
+    color: #abb2bf;
+    padding: 15px;
+    margin: 0;
+    overflow-x: auto;
+}
+
+.line-number {
+    color: #5c6370;
+    user-select: none;
+    padding-right: 15px;
+    border-right: 1px solid #3e4451;
+    margin-right: 15px;
+}
+
+.kw { color: #c678dd; }
+.str { color: #98c379; }
+.num { color: #d19a66; }
+.com { color: #5c6370; font-style: italic; }
+.func { color: #61afef; }
+.cls { color: #e5c07b; }
+.built { color: #56b6c2; }
+.exc { color: #e06c75; }
+.op { color: #abb2bf; }
+.dec { color: #c678dd; }
+.id { color: #abb2bf; }
+
+/* 返回类型 */
+.returns-section {
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 4px;
+    margin-top: 15px;
+}
+
+.returns-type {
+    font-family: 'Consolas', 'Monaco', monospace;
+    color: #3498db;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.returns-desc {
+    color: #555;
+}
+
+/* 异常 */
+.raises-list {
+    list-style: none;
+    margin-top: 15px;
+}
+
+.raise-item {
+    display: flex;
+    margin-bottom: 8px;
+    padding: 8px;
+    background: #fef5f5;
+    border-radius: 4px;
+}
+
+.raise-type {
+    font-family: 'Consolas', 'Monaco', monospace;
+    color: #e74c3c;
+    font-weight: 600;
+    min-width: 150px;
+}
+
+.raise-desc {
+    color: #555;
+}
+
+/* 示例 */
+.examples-section {
+    background: #f0f8ff;
+    padding: 15px;
+    border-radius: 4px;
+    margin-top: 15px;
+}
+
+/* 源文件视图 */
+.source-view {
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    margin-top: 20px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+/* 装饰器 */
+.decorators {
+    margin-bottom: 5px;
+}
+
+.decorator {
+    color: #9b59b6;
+    font-family: 'Consolas', 'Monaco', monospace;
+    font-size: 0.9em;
+}
+
+/* 方法签名 */
+.signature {
+    font-family: 'Consolas', 'Monaco', monospace;
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 4px;
+    margin: 10px 0;
+    overflow-x: auto;
+}
+
+/* 交叉引用链接 */
+.xref-link {
+    color: #3498db;
+    text-decoration: none;
+    font-family: 'Consolas', 'Monaco', monospace;
+}
+
+.xref-link:hover {
+    text-decoration: underline;
+}
+
+/* 索引页 */
+.index-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.index-card {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.index-card h3 {
+    color: #2c3e50;
+    margin-bottom: 10px;
+    font-size: 1.1em;
+}
+
+.index-card a {
+    color: #3498db;
+    text-decoration: none;
+    font-family: 'Consolas', 'Monaco', monospace;
+}
+
+.index-card a:hover {
+    text-decoration: underline;
+}
+
+.index-list {
+    list-style: none;
+}
+
+.index-list li {
+    padding: 5px 0;
+}
+
+/* 子模块列表 */
+.submodules-list {
+    list-style: none;
+    margin: 15px 0;
+}
+
+.submodules-list li {
+    padding: 8px 0;
+    border-bottom: 1px solid #ecf0f1;
+}
+
+.submodules-list a {
+    color: #3498db;
+    text-decoration: none;
+    font-family: 'Consolas', 'Monaco', monospace;
+}
+
+.submodules-list a:hover {
+    text-decoration: underline;
+}
+
+/* 移动端适配 */
+@media (max-width: 768px) {
+    .sidebar {
+        width: 100%;
+        position: relative;
+        height: auto;
+    }
+
+    .content {
+        margin-left: 0;
+        padding: 20px;
+    }
+
+    .container {
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            
+        <div class="sidebar-header">
+            <h1>mypackage</h1>
+            <p>API 文档</p>
+        </div>
+        <div class="search-box">
+            <input type="text" id="search-input" placeholder="搜索模块、类、函数...">
+        </div>
+        <div id="search-results" class="search-results"></div>
+        <nav class="nav-menu">
+            <div class="nav-group">
+                <div class="nav-group-title">首页</div>
+                <a href="index.html" class="nav-item ">项目概览</a>
+            </div>
+            <div class="nav-group">
+                <div class="nav-group-title">模块</div>
+                <a href="core.html" class="nav-item ">core</a><a href="exceptions.html" class="nav-item active">exceptions</a><a href="mypackage.html" class="nav-item ">mypackage</a><a href="utils.html" class="nav-item ">utils</a>
+            </div>
+        </nav>
+    
+        </aside>
+        <main class="content">
+            <div class="breadcrumb"><a href="index.html">首页</a> » <span>exceptions</span></div>
+            <div class="module-header">
+<h1>exceptions</h1>
+<p class="source-link">源文件: exceptions.py</p>
+</div>
+<div class="docstring">
+<p class="docstring-summary">异常定义模块 - 定义项目中使用的自定义异常</p>
+<p class="docstring-description">所有自定义异常都应该继承自ProjectBaseException。</p>
+</div>
+<h2 class="section-title">类</h2>
+<div class="class-card" id="ProjectBaseException">
+<div class="card-header">
+<span class="card-title">class <strong>ProjectBaseException</strong>
+(<span class="param-type">Exception</span>)
+</span>
+<span class="card-kind exception">exception</span>
+</div>
+<div class="card-body">
+<div class="inheritance-chain">
+<span style="color: #7f8c8d;">MRO:</span>
+<a href="exceptions.html#ProjectBaseException" class="xref-link">exceptions.ProjectBaseException</a>
+<span class="inheritance-arrow"> → </span>
+<span class="param-type">Exception</span>
+<span class="inheritance-arrow"> → </span>
+<span class="param-type">object</span>
+</div>
+<div class="docstring">
+<p class="docstring-summary">项目异常基类</p>
+<p class="docstring-description">所有自定义异常的基类，提供统一的错误处理接口。 Attributes: message: 错误消息 code: 错误代码</p>
+</div>
+<h3 class="subsection-title">方法</h3>
+<div class="function-card" id="__init__">
+<div class="card-header">
+<span class="card-title">def <strong>__init__</strong>(self, message: <span class="param-type">str</span> = '发生了一个错误', code: <span class="param-type">int</span> = 500)</span>
+<span class="card-kind method">method</span>
+</div>
+<div class="card-body">
+<div class="docstring">
+<p class="docstring-summary">初始化异常</p>
+</div>
+<h4 style="margin-top: 15px; color: #2c3e50;">参数</h4>
+<ul class="params-list">
+<li class="param-item">
+<span class="param-name">self</span>
+<span class="param-desc"></span>
+</li>
+<li class="param-item">
+<span class="param-name">message</span>
+<span class="param-type">str</span>
+<span class="param-optional">[可选]</span>
+<span class="param-desc">错误描述信息</span>
+</li>
+<li class="param-item">
+<span class="param-name">code</span>
+<span class="param-type">int</span>
+<span class="param-optional">[可选]</span>
+<span class="param-desc">错误代码，默认为500</span>
+</li>
+</ul>
+</div>
+</div>
+<div class="function-card" id="__str__">
+<div class="card-header">
+<span class="card-title">def <strong>__str__</strong>(self) -&gt; <span class="param-type">str</span></span>
+<span class="card-kind method">method</span>
+</div>
+<div class="card-body">
+<div class="docstring">
+<p class="docstring-summary">返回异常的字符串表示</p>
+</div>
+
+</div>
+</div>
+</div>
+</div>
+<div class="class-card" id="ValidationError">
+<div class="card-header">
+<span class="card-title">class <strong>ValidationError</strong>
+(<a href="exceptions.html#ProjectBaseException" class="xref-link">ProjectBaseException</a>)
+</span>
+<span class="card-kind exception">exception</span>
+</div>
+<div class="card-body">
+<div class="inheritance-chain">
+<span style="color: #7f8c8d;">MRO:</span>
+<a href="exceptions.html#ValidationError" class="xref-link">exceptions.ValidationError</a>
+<span class="inheritance-arrow"> → </span>
+<a href="exceptions.html#ProjectBaseException" class="xref-link">exceptions.ProjectBaseException</a>
+<span class="inheritance-arrow"> → </span>
+<span class="param-type">Exception</span>
+<span class="inheritance-arrow"> → </span>
+<span class="param-type">object</span>
+</div>
+<div class="docstring">
+<p class="docstring-summary">数据验证错误</p>
+<p class="docstring-description">当输入数据不符合要求时抛出此异常。</p>
+</div>
+<h3 class="subsection-title">方法</h3>
+<div class="function-card" id="__init__">
+<div class="card-header">
+<span class="card-title">def <strong>__init__</strong>(self, message: <span class="param-type">str</span> = '数据验证失败', code: <span class="param-type">int</span> = 400)</span>
+<span class="card-kind method">method</span>
+</div>
+<div class="card-body">
+</div>
+</div>
+</div>
+</div>
+<div class="class-card" id="CalculationError">
+<div class="card-header">
+<span class="card-title">class <strong>CalculationError</strong>
+(<a href="exceptions.html#ProjectBaseException" class="xref-link">ProjectBaseException</a>)
+</span>
+<span class="card-kind exception">exception</span>
+</div>
+<div class="card-body">
+<div class="inheritance-chain">
+<span style="color: #7f8c8d;">MRO:</span>
+<a href="exceptions.html#CalculationError" class="xref-link">exceptions.CalculationError</a>
+<span class="inheritance-arrow"> → </span>
+<a href="exceptions.html#ProjectBaseException" class="xref-link">exceptions.ProjectBaseException</a>
+<span class="inheritance-arrow"> → </span>
+<span class="param-type">Exception</span>
+<span class="inheritance-arrow"> → </span>
+<span class="param-type">object</span>
+</div>
+<div class="docstring">
+<p class="docstring-summary">计算错误</p>
+<p class="docstring-description">当计算过程中发生错误时抛出此异常，例如除以零、数值溢出等。</p>
+</div>
+<h3 class="subsection-title">方法</h3>
+<div class="function-card" id="__init__">
+<div class="card-header">
+<span class="card-title">def <strong>__init__</strong>(self, message: <span class="param-type">str</span> = '计算错误', code: <span class="param-type">int</span> = 422)</span>
+<span class="card-kind method">method</span>
+</div>
+<div class="card-body">
+</div>
+</div>
+</div>
+</div>
+<div class="class-card" id="ConfigurationError">
+<div class="card-header">
+<span class="card-title">class <strong>ConfigurationError</strong>
+(<a href="exceptions.html#ProjectBaseException" class="xref-link">ProjectBaseException</a>)
+</span>
+<span class="card-kind exception">exception</span>
+</div>
+<div class="card-body">
+<div class="inheritance-chain">
+<span style="color: #7f8c8d;">MRO:</span>
+<a href="exceptions.html#ConfigurationError" class="xref-link">exceptions.ConfigurationError</a>
+<span class="inheritance-arrow"> → </span>
+<a href="exceptions.html#ProjectBaseException" class="xref-link">exceptions.ProjectBaseException</a>
+<span class="inheritance-arrow"> → </span>
+<span class="param-type">Exception</span>
+<span class="inheritance-arrow"> → </span>
+<span class="param-type">object</span>
+</div>
+<div class="docstring">
+<p class="docstring-summary">配置错误</p>
+<p class="docstring-description">当配置项缺失或无效时抛出此异常。</p>
+</div>
+<h3 class="subsection-title">方法</h3>
+<div class="function-card" id="__init__">
+<div class="card-header">
+<span class="card-title">def <strong>__init__</strong>(self, message: <span class="param-type">str</span> = '配置错误', code: <span class="param-type">int</span> = 500)</span>
+<span class="card-kind method">method</span>
+</div>
+<div class="card-body">
+</div>
+</div>
+</div>
+</div>
+<div class="class-card" id="NotFoundError">
+<div class="card-header">
+<span class="card-title">class <strong>NotFoundError</strong>
+(<a href="exceptions.html#ProjectBaseException" class="xref-link">ProjectBaseException</a>)
+</span>
+<span class="card-kind exception">exception</span>
+</div>
+<div class="card-body">
+<div class="inheritance-chain">
+<span style="color: #7f8c8d;">MRO:</span>
+<a href="exceptions.html#NotFoundError" class="xref-link">exceptions.NotFoundError</a>
+<span class="inheritance-arrow"> → </span>
+<a href="exceptions.html#ProjectBaseException" class="xref-link">exceptions.ProjectBaseException</a>
+<span class="inheritance-arrow"> → </span>
+<span class="param-type">Exception</span>
+<span class="inheritance-arrow"> → </span>
+<span class="param-type">object</span>
+</div>
+<div class="docstring">
+<p class="docstring-summary">资源未找到错误</p>
+<p class="docstring-description">当请求的资源不存在时抛出此异常。</p>
+</div>
+<h3 class="subsection-title">方法</h3>
+<div class="function-card" id="__init__">
+<div class="card-header">
+<span class="card-title">def <strong>__init__</strong>(self, message: <span class="param-type">str</span> = '资源未找到', code: <span class="param-type">int</span> = 404)</span>
+<span class="card-kind method">method</span>
+</div>
+<div class="card-body">
+</div>
+</div>
+</div>
+</div>
+<h2 class="section-title">源代码</h2>
+<div class="source-view">
+<div class="code-block">
+<pre class="code">
+<span class="line-number">   1</span>  <span class="str">&quot;&quot;&quot;异常定义模块 - 定义项目中使用的自定义异常</span>
+<span class="line-number">   2</span>  <span class="str"></span>
+<span class="line-number">   3</span>  <span class="str">所有自定义异常都应该继承自ProjectBaseException。</span>
+<span class="line-number">   4</span>  <span class="str">&quot;&quot;&quot;</span>
+<span class="line-number">   5</span>  <span class="str">&quot;&quot;&quot;</span>
+<span class="line-number">   6</span>  
+
+<span class="line-number">   7</span>  
+<span class="line-number">   8</span>  
+
+<span class="line-number">   9</span>  
+<span class="line-number">  10</span>  <span class="kw">class</span><span class="cls">ProjectBaseException</span><span class="op">(</span><span class="exc">Exception</span><span class="op">)</span><span class="op">:</span>
+
+<span class="line-number">  11</span>  
+<span class="line-number">  12</span>  <span class="str">    &quot;&quot;&quot;项目异常基类</span>
+<span class="line-number">  13</span>  <span class="str"></span>
+<span class="line-number">  14</span>  <span class="str">    所有自定义异常的基类，提供统一的错误处理接口。</span>
+<span class="line-number">  15</span>  <span class="str"></span>
+<span class="line-number">  16</span>  <span class="str">    Attributes:</span>
+<span class="line-number">  17</span>  <span class="str">        message: 错误消息</span>
+<span class="line-number">  18</span>  <span class="str">        code: 错误代码</span>
+<span class="line-number">  19</span>  <span class="str">    &quot;&quot;&quot;</span>
+<span class="line-number">  20</span>  <span class="str">    &quot;&quot;&quot;</span>
+<span class="line-number">  21</span>  
+
+<span class="line-number">  22</span>  
+<span class="line-number">  23</span>  <span class="kw">def</span><span class="func">__init__</span><span class="op">(</span><span class="id">self</span><span class="op">,</span><span class="id">message</span><span class="op">:</span><span class="built">str</span><span class="op">=</span><span class="str">&quot;发生了一个错误&quot;</span><span class="op">,</span><span class="id">code</span><span class="op">:</span><span class="built">int</span><span class="op">=</span><span class="num">500</span><span class="op">)</span><span class="op">:</span>
+
+<span class="line-number">  24</span>  
+<span class="line-number">  25</span>  <span class="str">        &quot;&quot;&quot;初始化异常</span>
+<span class="line-number">  26</span>  <span class="str"></span>
+<span class="line-number">  27</span>  <span class="str">        Args:</span>
+<span class="line-number">  28</span>  <span class="str">            message: 错误描述信息</span>
+<span class="line-number">  29</span>  <span class="str">            code: 错误代码，默认为500</span>
+<span class="line-number">  30</span>  <span class="str">        &quot;&quot;&quot;</span>
+<span class="line-number">  31</span>  <span class="str">        &quot;&quot;&quot;</span>
+<span class="line-number">  32</span>  <span class="id">self</span><span class="op">.</span><span class="id">message</span><span class="op">=</span><span class="id">message</span>
+
+<span class="line-number">  33</span>  
+<span class="line-number">  34</span>  <span class="id">self</span><span class="op">.</span><span class="id">code</span><span class="op">=</span><span class="id">code</span>
+
+<span class="line-number">  35</span>  
+<span class="line-number">  36</span>  <span class="built">super</span><span class="op">(</span><span class="op">)</span><span class="op">.</span><span class="id">__init__</span><span class="op">(</span><span class="id">self</span><span class="op">.</span><span class="id">message</span><span class="op">)</span>
+
+<span class="line-number">  37</span>  
+<span class="line-number">  38</span>  
+
+<span class="line-number">  39</span>  
+<span class="line-number">  40</span>  <span class="kw">def</span><span class="func">__str__</span><span class="op">(</span><span class="id">self</span><span class="op">)</span><span class="op">-&gt;</span><span class="built">str</span><span class="op">:</span>
+
+<span class="line-number">  41</span>  
+<span class="line-number">  42</span>  <span class="str">        &quot;&quot;&quot;返回异常的字符串表示&quot;&quot;&quot;</span>
+<span class="line-number">  43</span>  <span class="str">        &quot;&quot;&quot;返回异常的字符串表示&quot;&quot;&quot;</span>
+<span class="line-number">  44</span>  <span class="kw">return</span><span class="id">f&quot;</span><span class="id">[</span><span class="op">{</span><span class="id">self</span><span class="op">.</span><span class="id">code</span><span class="op">}</span><span class="id">] </span><span class="op">{</span><span class="id">self</span><span class="op">.</span><span class="id">message</span><span class="op">}</span><span class="id">&quot;</span>
+
+<span class="line-number">  45</span>  
+<span class="line-number">  46</span>  
+
+<span class="line-number">  47</span>  
+<span class="line-number">  48</span>  
+
+<span class="line-number">  49</span>  
+<span class="line-number">  50</span>  <span class="kw">class</span><span class="cls">ValidationError</span><span class="op">(</span><span class="id">ProjectBaseException</span><span class="op">)</span><span class="op">:</span>
+
+<span class="line-number">  51</span>  
+<span class="line-number">  52</span>  <span class="str">    &quot;&quot;&quot;数据验证错误</span>
+<span class="line-number">  53</span>  <span class="str"></span>
+<span class="line-number">  54</span>  <span class="str">    当输入数据不符合要求时抛出此异常。</span>
+<span class="line-number">  55</span>  <span class="str"></span>
+<span class="line-number">  56</span>  <span class="str">    Examples:</span>
+<span class="line-number">  57</span>  <span class="str">        &gt;&gt;&gt; raise ValidationError(&quot;数值必须大于0&quot;, code=400)</span>
+<span class="line-number">  58</span>  <span class="str">    &quot;&quot;&quot;</span>
+<span class="line-number">  59</span>  <span class="str">    &quot;&quot;&quot;</span>
+<span class="line-number">  60</span>  
+
+<span class="line-number">  61</span>  
+<span class="line-number">  62</span>  <span class="kw">def</span><span class="func">__init__</span><span class="op">(</span><span class="id">self</span><span class="op">,</span><span class="id">message</span><span class="op">:</span><span class="built">str</span><span class="op">=</span><span class="str">&quot;数据验证失败&quot;</span><span class="op">,</span><span class="id">code</span><span class="op">:</span><span class="built">int</span><span class="op">=</span><span class="num">400</span><span class="op">)</span><span class="op">:</span>
+
+<span class="line-number">  63</span>  
+<span class="line-number">  64</span>  <span class="built">super</span><span class="op">(</span><span class="op">)</span><span class="op">.</span><span class="id">__init__</span><span class="op">(</span><span class="id">message</span><span class="op">,</span><span class="id">code</span><span class="op">)</span>
+
+<span class="line-number">  65</span>  
+<span class="line-number">  66</span>  
+
+<span class="line-number">  67</span>  
+<span class="line-number">  68</span>  
+
+<span class="line-number">  69</span>  
+<span class="line-number">  70</span>  <span class="kw">class</span><span class="cls">CalculationError</span><span class="op">(</span><span class="id">ProjectBaseException</span><span class="op">)</span><span class="op">:</span>
+
+<span class="line-number">  71</span>  
+<span class="line-number">  72</span>  <span class="str">    &quot;&quot;&quot;计算错误</span>
+<span class="line-number">  73</span>  <span class="str"></span>
+<span class="line-number">  74</span>  <span class="str">    当计算过程中发生错误时抛出此异常，例如除以零、数值溢出等。</span>
+<span class="line-number">  75</span>  <span class="str">    &quot;&quot;&quot;</span>
+<span class="line-number">  76</span>  <span class="str">    &quot;&quot;&quot;</span>
+<span class="line-number">  77</span>  
+
+<span class="line-number">  78</span>  
+<span class="line-number">  79</span>  <span class="kw">def</span><span class="func">__init__</span><span class="op">(</span><span class="id">self</span><span class="op">,</span><span class="id">message</span><span class="op">:</span><span class="built">str</span><span class="op">=</span><span class="str">&quot;计算错误&quot;</span><span class="op">,</span><span class="id">code</span><span class="op">:</span><span class="built">int</span><span class="op">=</span><span class="num">422</span><span class="op">)</span><span class="op">:</span>
+
+<span class="line-number">  80</span>  
+<span class="line-number">  81</span>  <span class="built">super</span><span class="op">(</span><span class="op">)</span><span class="op">.</span><span class="id">__init__</span><span class="op">(</span><span class="id">message</span><span class="op">,</span><span class="id">code</span><span class="op">)</span>
+
+<span class="line-number">  82</span>  
+<span class="line-number">  83</span>  
+
+<span class="line-number">  84</span>  
+<span class="line-number">  85</span>  
+
+<span class="line-number">  86</span>  
+<span class="line-number">  87</span>  <span class="kw">class</span><span class="cls">ConfigurationError</span><span class="op">(</span><span class="id">ProjectBaseException</span><span class="op">)</span><span class="op">:</span>
+
+<span class="line-number">  88</span>  
+<span class="line-number">  89</span>  <span class="str">    &quot;&quot;&quot;配置错误</span>
+<span class="line-number">  90</span>  <span class="str"></span>
+<span class="line-number">  91</span>  <span class="str">    当配置项缺失或无效时抛出此异常。</span>
+<span class="line-number">  92</span>  <span class="str">    &quot;&quot;&quot;</span>
+<span class="line-number">  93</span>  <span class="str">    &quot;&quot;&quot;</span>
+<span class="line-number">  94</span>  
+
+<span class="line-number">  95</span>  
+<span class="line-number">  96</span>  <span class="kw">def</span><span class="func">__init__</span><span class="op">(</span><span class="id">self</span><span class="op">,</span><span class="id">message</span><span class="op">:</span><span class="built">str</span><span class="op">=</span><span class="str">&quot;配置错误&quot;</span><span class="op">,</span><span class="id">code</span><span class="op">:</span><span class="built">int</span><span class="op">=</span><span class="num">500</span><span class="op">)</span><span class="op">:</span>
+
+<span class="line-number">  97</span>  
+<span class="line-number">  98</span>  <span class="built">super</span><span class="op">(</span><span class="op">)</span><span class="op">.</span><span class="id">__init__</span><span class="op">(</span><span class="id">message</span><span class="op">,</span><span class="id">code</span><span class="op">)</span>
+
+<span class="line-number">  99</span>  
+<span class="line-number"> 100</span>  
+
+<span class="line-number"> 101</span>  
+<span class="line-number"> 102</span>  
+
+<span class="line-number"> 103</span>  
+<span class="line-number"> 104</span>  <span class="kw">class</span><span class="cls">NotFoundError</span><span class="op">(</span><span class="id">ProjectBaseException</span><span class="op">)</span><span class="op">:</span>
+
+<span class="line-number"> 105</span>  
+<span class="line-number"> 106</span>  <span class="str">    &quot;&quot;&quot;资源未找到错误</span>
+<span class="line-number"> 107</span>  <span class="str"></span>
+<span class="line-number"> 108</span>  <span class="str">    当请求的资源不存在时抛出此异常。</span>
+<span class="line-number"> 109</span>  <span class="str">    &quot;&quot;&quot;</span>
+<span class="line-number"> 110</span>  <span class="str">    &quot;&quot;&quot;</span>
+<span class="line-number"> 111</span>  
+
+<span class="line-number"> 112</span>  
+<span class="line-number"> 113</span>  <span class="kw">def</span><span class="func">__init__</span><span class="op">(</span><span class="id">self</span><span class="op">,</span><span class="id">message</span><span class="op">:</span><span class="built">str</span><span class="op">=</span><span class="str">&quot;资源未找到&quot;</span><span class="op">,</span><span class="id">code</span><span class="op">:</span><span class="built">int</span><span class="op">=</span><span class="num">404</span><span class="op">)</span><span class="op">:</span>
+
+<span class="line-number"> 114</span>  
+<span class="line-number"> 115</span>  <span class="built">super</span><span class="op">(</span><span class="op">)</span><span class="op">.</span><span class="id">__init__</span><span class="op">(</span><span class="id">message</span><span class="op">,</span><span class="id">code</span><span class="op">)</span>
+
+<span class="line-number"> 116</span>  
+<span class="line-number"> 117</span>  <span class="id"></span>
+</pre>
+</div>
+</div>
+        </main>
+    </div>
+    <script>
+// 搜索功能
+let searchIndex = null;
+let searchTimeout = null;
+
+async function loadSearchIndex() {
+    try {
+        const response = await fetch('search.json');
+        searchIndex = await response.json();
+    } catch (e) {
+        console.error('加载搜索索引失败:', e);
+    }
+}
+
+function fuzzySearch(query) {
+    if (!searchIndex || !query) return [];
+
+    const results = [];
+    const lowerQuery = query.toLowerCase();
+
+    for (const item of searchIndex) {
+        const nameLower = item.name.toLowerCase();
+        const qualnameLower = item.qualname.toLowerCase();
+        const docLower = (item.docstring || '').toLowerCase();
+
+        let score = 0;
+
+        if (nameLower === lowerQuery) {
+            score = 100;
+        } else if (nameLower.startsWith(lowerQuery)) {
+            score = 80;
+        } else if (nameLower.includes(lowerQuery)) {
+            score = 50;
+        } else if (qualnameLower.includes(lowerQuery)) {
+            score = 30;
+        } else if (docLower.includes(lowerQuery)) {
+            score = 10;
+        }
+
+        if (score > 0) {
+            results.push({ ...item, score });
+        }
+    }
+
+    return results.sort((a, b) => b.score - a.score).slice(0, 10);
+}
+
+function displayResults(results) {
+    const container = document.getElementById('search-results');
+    if (!container) return;
+
+    if (results.length === 0) {
+        container.innerHTML = '<div style="color: #7f8c8d; font-size: 0.85em;">无匹配结果</div>';
+        return;
+    }
+
+    container.innerHTML = results.map(item => {
+        return `
+            <div class="search-result-item" onclick="window.location.href='${item.url}'">
+                <span class="search-result-type">${item.type}</span>
+                ${item.qualname}
+            </div>
+        `;
+    }).join('');
+}
+
+function handleSearch(event) {
+    const query = event.target.value;
+
+    if (searchTimeout) {
+        clearTimeout(searchTimeout);
+    }
+
+    searchTimeout = setTimeout(() => {
+        const results = fuzzySearch(query);
+        displayResults(results);
+    }, 200);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    loadSearchIndex();
+
+    const searchInput = document.getElementById('search-input');
+    if (searchInput) {
+        searchInput.addEventListener('input', handleSearch);
+    }
+});
+</script>
+</body>
+</html>
